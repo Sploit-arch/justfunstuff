@@ -1,0 +1,11 @@
+{
+ "firmware": "14.04",
+ "kind": "ps4-hen 2.2.0 installer (SploitHEN) raw payload, E9 entry",
+ "source": "ps4-hen-main build-win.sh (clang 23 cross, x86_64-unknown-freebsd)",
+ "banner": "SploitHEN Beta",
+ "kpayload_sha256": "6c10f739413c79ca5c547635d5769627c15a8e57a8c7422ea47d3efd4a6b4607",
+ "image_sha256": "f4013571b53db255a78da1355c50ce5c62cc0197416179f4b7fcc14d4db0c721",
+ "image_size": 542528,
+ "entry": "0x00000000 (E9 rel32 -> _main at 0x74f8)",
+ "note": "SploitHEN-branded ps4-hen build. Kernel payload, hen.ini and five plugins are embedded in the installer image; no packed loader blob."
+}

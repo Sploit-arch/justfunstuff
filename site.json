@@ -1,0 +1,28 @@
+{
+ "build": 76,
+ "target": 1404,
+ "chain": {
+  "name": "1404",
+  "min": 1404,
+  "max": 1404,
+  "entry": "chain/1404/lapse/?v=shen36"
+ },
+ "payload": {
+  "size": 764096,
+  "sha256": "3be46ac549ce044354809d096b0368f88ad5c54e8495a6b59b276380ba284a62"
+ },
+ "pages": [
+  "chain/1404/aio/index.html",
+  "chain/1404/aio/jb.html",
+  "chain/1404/glycerin/index.html",
+  "chain/1404/glycerin/jb.html",
+  "chain/1404/glycerin/kld.html",
+  "chain/1404/index.html",
+  "chain/1404/lapse/index.html",
+  "dump.html",
+  "index.html",
+  "status.html",
+  "t.html"
+ ],
+ "as_of": "2026-12-05T00:00:00Z"
+}

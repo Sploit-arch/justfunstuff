@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSC dump · 14.04</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050e16;color:#d6f0fb;font:15px/1.4 Arial,sans-serif}
+body{display:flex;flex-direction:column}
+#Header{padding:.5rem;text-align:center}
+h1{margin:.4rem 0 .1rem;color:#7df3ff;font-size:1.5rem}
+#Header p{margin:.2rem 0;color:#9fd4e6;font-size:.9rem}
+#liveLog{height:1.4em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;color:#7df3ff;font:700 13px/1.4 monospace;padding:0 .5rem}
+#log{position:fixed;left:.5rem;right:.5rem;top:92px;bottom:.5rem;overflow-y:auto;background:rgba(3,12,20,.9);border:1px solid #0e3346;border-radius:6px;padding:10px 12px;margin:0;color:#d6f0fb;font:14px/1.4 monospace;white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body>
+<div id="Header">
+  <h1>JSC dump - Avatar private</h1>
+  <p>afterglow ARW, then an in-memory scan of the browser's engine module</p>
+</div>
+<div id="liveLog" role="status">Starting WebKit...</div>
+<pre id="log">Starting WebKit...</pre>
+<div id="console" hidden></div>
+<script>
+const logger = {
+  init() {
+    this.console = document.getElementById('console');
+    this.liveLog = document.getElementById('liveLog');
+    this.logEl = document.getElementById('log');
+    this.lines = [];
+    this.liveLog.textContent = 'Starting WebKit...';
+    this.logEl.textContent = 'Starting WebKit...';
+  },
+  info(msg) { this.log('[+]', msg); },
+  error(msg) { this.log('[-]', msg); },
+  debug(msg) { this.log('[*]', msg); },
+  log(prefix, msg) {
+    const message = String(msg).replace(/[^\S\n]+/g, ' ').trim();
+    const line = prefix + ' ' + message;
+    this.liveLog.textContent = line;
+    this.liveLog.title = line;
+    this.lines.push(line);
+    if (this.lines.length > 600) this.lines.splice(0, this.lines.length - 600);
+    this.logEl.textContent = this.lines.join('\n');
+    this.logEl.scrollTop = this.logEl.scrollHeight;
+  },
+};
+
+window.onerror = function (message, source, line, column, error) {
+  let msg = message;
+  if (error && error.stack) msg += '\n' + error.stack;
+  else msg += '\n@' + source + ':' + line + ':' + column;
+  logger.error(msg);
+  return true;
+};
+
+window.onunhandledrejection = function (event) {
+  const err = event && event.reason;
+  let msg = err && err.message ? err.message : String(err);
+  if (err && err.stack) msg += '\n' + err.stack;
+  logger.error(msg);
+};
+
+function load_script(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Failed to load script: ' + src));
+    document.head.appendChild(script);
+  });
+}
+
+function s2b(s) {
+  const b = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 0xff;
+  return b;
+}
+
+function find_in(u8, pat, from) {
+  const out = [];
+  let i = u8.indexOf(pat[0], from);
+  while (i !== -1) {
+    let ok = true;
+    for (let j = 1; j < pat.length; j++) {
+      if (u8[i + j] !== pat[j]) { ok = false; break; }
+    }
+    if (ok) out.push(i), i = u8.indexOf(pat[0], i + 1);
+    else i = u8.indexOf(pat[0], i + 1);
+  }
+  return out;
+}
+
+function str_at(u8, idx) {
+  let s = idx;
+  while (s > 0 && u8[s - 1] >= 0x20 && u8[s - 1] < 0x7f) s--;
+  let e = idx;
+  while (e < u8.length && u8[e] >= 0x20 && u8[e] < 0x7f) e++;
+  if (e - s > 160) e = s + 160;
+  let r = '';
+  for (let i = s; i < e; i++) r += String.fromCharCode(u8[i]);
+  return r;
+}
+
+async function dump_engine() {
+  logger.info('===JSCDUMP===');
+
+  const x64 = (b) => '0x' + b.hi.toString(16).padStart(8, '0') + b.lo.toString(16).padStart(8, '0');
+
+  logger.info('Kerneladdy - webkit: ' + x64(webkit_base));
+  logger.info('Kerneladdy - libc: ' + x64(libc_base));
+  logger.info('Kerneladdy - libkernel: ' + x64(libkernel_base));
+  logger.info('Kerneladdy - kern.text: 0x0000000000000000 (no kernel read from userland)');
+
+  logger.info('webkit_base: ' + webkit_base + ' = 0x' + webkit_base.hi.toString(16) + webkit_base.lo.toString(16).padStart(8, '0'));
+  logger.info('libc_base: ' + libc_base);
+  logger.info('libkernel_base: ' + libkernel_base);
+
+  const expm1_addr = arw.addrof(Math.expm1);
+  const rare = arw.view(expm1_addr).getBInt(0x18, true);
+  const mf = arw.view(rare).getBInt(impl.wk_JSFunction_m_function, true);
+  const mf_off = mf.sub(webkit_base);
+  logger.info('expm1 offset: 0x' + mf_off.hi.toString(16) + mf_off.lo.toString(16).padStart(8, '0'));
+
+  const hdr = arw.view(webkit_base).getBInt(0, true);
+  logger.info('hdr dword: 0x' + hdr.hi.toString(16) + hdr.lo.toString(16).padStart(8, '0'));
+
+  const pats = ['605.1.15', 'Version/17', '617.1', '618.1', 'JavaScriptCore', 'AppleWebKit/60', 'Safari/60', 'CFBundle'];
+  const patsB = pats.map(s2b);
+  const hits = new Array(pats.length).fill(0);
+  const CHUNK = 0x10000;
+  const OVER = 0x100;
+  const SIZE = 0x3c00000;
+
+  // one reusable window, re-aimed per chunk -- a fresh ArrayBuffer per
+  // chunk (old code) churned the JS heap and tripped the memory error
+  const win = new ArrayBuffer(CHUNK + OVER);
+
+  for (let off = 0; off < SIZE; off += CHUNK) {
+    const len = Math.min(CHUNK + OVER, SIZE - off);
+    try {
+      win.fake(webkit_base.add(off), len);
+      const full = new Uint8Array(win);
+      const u8 = len === full.length ? full : full.subarray(0, len);
+      for (let p = 0; p < pats.length; p++) {
+        if (hits[p] >= 8) continue;
+        const found = find_in(u8, patsB[p], 0);
+        for (const idx of found) {
+          if (hits[p] >= 8) break;
+          hits[p] += 1;
+          const a = webkit_base.add(off).add(idx);
+          logger.info('[v] +0x' + (off + idx).toString(16) + ' ' + a + ': ' + str_at(u8, idx));
+        }
+      }
+    } catch (e) {
+      logger.error('scan stopped at +0x' + off.toString(16) + ': ' + (e && e.message ? e.message : e));
+      logger.info('hits: ' + hits.join(','));
+      return;
+    }
+    if ((off & 0xFFFFF) === 0) {
+      logger.debug('scan at +0x' + off.toString(16));
+      await sleep(0);
+    }
+  }
+
+  logger.info('hits: ' + hits.join(','));
+  logger.info('===DONE=== dump complete');
+}
+
+async function main() {
+  logger.init();
+
+  await load_script('src/misc.js?v=shen36');
+
+  version.init();
+
+  if (version.console !== 4) {
+    throw new Error('PS4 only host. Detected PlayStation ' + version.console);
+  }
+
+  await load_script('src/ps4/impl.js?v=shen36');
+  await load_script('src/userland.js?v=shen36');
+  await userland_main();
+
+  logger.info('ARW is live, dumping engine module...');
+  await dump_engine();
+}
+
+main();
+</script>
+</body>
+</html>

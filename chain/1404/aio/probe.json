@@ -1,0 +1,11 @@
+{
+ "kind": "raw x86-64 PS4 payload (E9), not ELF",
+ "size": 24,
+ "sha256": "eb3f44c0039c2c1c77e416a5cb54f63d6c55e9d701e447fb6efd601945da6169",
+ "entry": "E9 rel32=0 -> code at +5",
+ "result": {
+  "arg": "0x50534234 at [arg]",
+  "mark": "0x600D at [arg+4]"
+ },
+ "note": "No syscalls. Proves the WebKit raw-payload loader, RWX mapping and pthread entry executed."
+}

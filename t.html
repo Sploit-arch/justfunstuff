@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>private sploithen weby t</title></head>
+<body style="background:#fff;color:#111;margin:0;padding:20px;font:13px/1.7 ui-monospace,Menlo,monospace">
+<pre id="o" style="white-space:pre-wrap;margin:0">loading</pre>
+<script>
+/* the smallest page that can possibly work. no css framework, no external
+   script, no fetch wrapper, no promise chain: if this one does not open on a
+   console then the console cannot reach the host at all and nothing in the
+   rest of the site matters. it also posts its own hit so you can see which
+   consoles got this far and which died before it. */
+var o = document.getElementById('o');
+var out = [];
+
+function w(s){ out.push(s); o.textContent = out.join('\n') }
+
+function now(){ return new Date().toTimeString().slice(0,8) }
+
+w('private sploithen weby test   ' + now());
+w('ua    ' + navigator.userAgent);
+w('host  ' + location.href);
+
+/* capabilities, one line each, no helpers */
+try { w('2d    ' + !!document.createElement('canvas').getContext('2d')) } catch(e){ w('2d    throw') }
+try { w('bmp   ' + !!document.createElement('canvas').getContext('bitmaprenderer')) } catch(e){ w('bmp   throw') }
+w('wasm  ' + (typeof WebAssembly === 'object'));
+w('fetch ' + (typeof fetch === 'function'));
+w('xhr   ' + (typeof XMLHttpRequest === 'function'));
+w('beacon ' + (typeof navigator.sendBeacon === 'function'));
+
+var URL_ = 'https://discord.com/api/webhooks/1578447713643790368/KOofo3KLjrIB3yGLhjZvywEF7oeaH-Ec0cBIZfbxnEfpoHWAmBpJrA5l8eYei9aAmZQP';
+
+var body = '```\nprivate sploithen weby t ' + now() + '\n' + out.join('\n') + '\n```';
+
+/* xhr first: it is the oldest and most reliable thing in this browser */
+try {
+  var x = new XMLHttpRequest();
+  x.open('POST', URL_, true);
+  x.setRequestHeader('Content-Type', 'application/json');
+  x.onreadystatechange = function(){
+    if (x.readyState === 4) w('sent  status=' + x.status);
+  };
+  x.send(JSON.stringify({ content: body }));
+} catch (e) {
+  w('xhr   ' + e);
+  try {
+    fetch(URL_, { method:'POST', headers:{'Content-Type':'application/json'},
+                  body: JSON.stringify({ content: body }) })
+      .then(function(r){ w('sent  status=' + r.status) })
+      .catch(function(e){ w('send  failed ' + e) });
+  } catch (e2) { w('net   ' + e2) }
+}
+</script>
+</body></html>

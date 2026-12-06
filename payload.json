@@ -1,0 +1,14 @@
+{
+ "path": "payload.bin",
+ "exists": true,
+ "size": 293532,
+ "sha256": "0aaccf0b5c605cfd8ae346245ce52c02569bcc8aead9f68aced240bd1e2883ac",
+ "layout": {
+  "blob_off": 25728,
+  "size_off": 293520,
+  "stream_len": 267792,
+  "elf_len": 642888
+ },
+ "loader_sha256": "eaa68a5f74717e47cee3da8ffe0aed2de90a50a11dc63f4a71d0002e7a0bcab0",
+ "kpayload_sha256": "ae6dbfa46a909fbafdfd47c5bc50774994e532ce4f2ec775edd15abb1d1b1781"
+}

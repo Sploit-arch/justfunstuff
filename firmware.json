@@ -1,0 +1,804 @@
+{
+ "webkit": {
+  "source": "ps4_offsets.js",
+  "required": [
+   "fw_status",
+   "wk_expm1_builtin",
+   "wk_JSFunction_m_function",
+   "wk_POP_RDI_RET",
+   "wk_POP_RSI_RET",
+   "wk_POP_RDX_RET",
+   "wk_POP_RCX_RET",
+   "wk_POP_RAX_RET",
+   "wk_POP_R8_RET",
+   "wk_POP_R9_RET",
+   "wk_LEAVE_RET",
+   "wk_MOV_QWORD_PTR_RDI_RAX_RET",
+   "wk_MOV_RDI_RSI_30_CALL",
+   "wk_POP_RAX_MOV_RAX_JMP_18",
+   "wk_PUSH_RBP_MOV_RBP_RSP_10",
+   "wk_MOV_RDI_RAX_8_CALL_20",
+   "wk_MOV_RDX_RAX_18_CALL_10",
+   "wk_PUSH_RDX_POP_RSP_RET",
+   "pivot_view_sp",
+   "wk_ArrayBuffer_m_impl",
+   "wk_ArrayBuffer_m_contents_m_data",
+   "wk___imp___error",
+   "k__error",
+   "k_scan_stage1",
+   "k_scan_stage2",
+   "k_evf_cv",
+   "k_sysent_661",
+   "k_jmp_rsi"
+  ],
+  "optional": [
+   "k_stubs",
+   "wk___imp_pthread_create",
+   "k_pthread_create",
+   "13.00",
+   "kpatch",
+   "alias_of"
+  ],
+  "firmwares": [
+   {
+    "fw": "9.50",
+    "status": "state=UNTSESTED-on-hardware-and-fails-to-load-probably-syntax-issue",
+    "have": 28,
+    "required": 28,
+    "missing": [],
+    "alias_of": null,
+    "k_stubs": 35,
+    "complete": true,
+    "values": {
+     "wk_expm1_builtin": 853424,
+     "wk_JSFunction_m_function": 40,
+     "wk_POP_RDI_RET": 381341,
+     "wk_POP_RSI_RET": 600716,
+     "wk_POP_RDX_RET": 1629778,
+     "wk_POP_RCX_RET": 219678,
+     "wk_POP_RAX_RET": 72774,
+     "wk_POP_R8_RET": 261682,
+     "wk_POP_R9_RET": 11185489,
+     "wk_LEAVE_RET": 353058,
+     "wk_MOV_QWORD_PTR_RDI_RAX_RET": 68615,
+     "wk_PUSH_RDX_POP_RSP_RET": 8388682,
+     "wk_MOV_RDI_RSI_30_CALL": 19856184,
+     "wk_POP_RAX_MOV_RAX_JMP_18": 24255203,
+     "wk_PUSH_RBP_MOV_RBP_RSP_10": 1119504,
+     "wk_MOV_RDI_RAX_8_CALL_20": 3444125,
+     "wk_MOV_RDX_RAX_18_CALL_10": 3538068,
+     "pivot_view_sp": 24,
+     "wk_ArrayBuffer_m_impl": 16,
+     "wk_ArrayBuffer_m_contents_m_data": 16,
+     "wk___imp___error": 49880288,
+     "k__error": 47968,
+     "wk___imp_pthread_create": 49889088,
+     "k_pthread_create": 116032,
+     "k_scan_stage1": 262144,
+     "k_scan_stage2": 393216,
+     "k_evf_cv": 7772808,
+     "k_sysent_661": 17829600,
+     "k_jmp_rsi": 88685
+    }
+   },
+   {
+    "fw": "10.00",
+    "status": "state=proven",
+    "have": 28,
+    "required": 28,
+    "missing": [],
+    "alias_of": null,
+    "k_stubs": 35,
+    "complete": true,
+    "values": {
+     "wk_expm1_builtin": 35175280,
+     "wk_JSFunction_m_function": 40,
+     "wk_POP_RDI_RET": 331862,
+     "wk_POP_RSI_RET": 48774,
+     "wk_POP_RDX_RET": 1459378,
+     "wk_POP_RCX_RET": 492203,
+     "wk_POP_RAX_RET": 59522,
+     "wk_POP_R8_RET": 59521,
+     "wk_POP_R9_RET": 9730961,
+     "wk_LEAVE_RET": 2926275,
+     "wk_MOV_QWORD_PTR_RDI_RAX_RET": 49207,
+     "wk_PUSH_RDX_POP_RSP_RET": 23641210,
+     "wk_MOV_RDI_RSI_30_CALL": 38611192,
+     "wk_POP_RAX_MOV_RAX_JMP_18": 11169043,
+     "wk_PUSH_RBP_MOV_RBP_RSP_10": 8589168,
+     "wk_MOV_RDI_RAX_8_CALL_20": 14460209,
+     "wk_MOV_RDX_RAX_18_CALL_10": 6860944,
+     "pivot_view_sp": 24,
+     "wk_ArrayBuffer_m_impl": 16,
+     "wk_ArrayBuffer_m_contents_m_data": 16,
+     "wk___imp___error": 57482224,
+     "k__error": 85824,
+     "wk___imp_pthread_create": 57486144,
+     "k_pthread_create": 169600,
+     "k_scan_stage1": 262144,
+     "k_scan_stage2": 393216,
+     "k_evf_cv": 8081715,
+     "k_sysent_661": 17869184,
+     "k_jmp_rsi": 26801
+    }
+   },
+   {
+    "fw": "10.50",
+    "status": "state=proven",
+    "have": 28,
+    "required": 28,
+    "missing": [],
+    "alias_of": null,
+    "k_stubs": 35,
+    "complete": true,
+    "values": {
+     "wk_expm1_builtin": 35183824,
+     "wk_JSFunction_m_function": 40,
+     "wk_POP_RDI_RET": 374953,
+     "wk_POP_RSI_RET": 1290279,
+     "wk_POP_RDX_RET": 121323,
+     "wk_POP_RCX_RET": 121372,
+     "wk_POP_RAX_RET": 183698,
+     "wk_POP_R8_RET": 380209,
+     "wk_POP_R9_RET": 31674438,
+     "wk_LEAVE_RET": 231186,
+     "wk_MOV_QWORD_PTR_RDI_RAX_RET": 101147,
+     "wk_PUSH_RDX_POP_RSP_RET": 24713322,
+     "wk_MOV_RDI_RSI_30_CALL": 38619592,
+     "wk_POP_RAX_MOV_RAX_JMP_18": 4261251,
+     "wk_PUSH_RBP_MOV_RBP_RSP_10": 11661952,
+     "wk_MOV_RDI_RAX_8_CALL_20": 17707052,
+     "wk_MOV_RDX_RAX_18_CALL_10": 20370854,
+     "pivot_view_sp": 24,
+     "wk_ArrayBuffer_m_impl": 16,
+     "wk_ArrayBuffer_m_contents_m_data": 16,
+     "wk___imp___error": 57498600,
+     "k__error": 5232,
+     "wk___imp_pthread_create": 57502520,
+     "k_pthread_create": 106000,
+     "k_scan_stage1": 262144,
+     "k_scan_stage2": 393216,
+     "k_evf_cv": 8026900,
+     "k_sysent_661": 17868208,
+     "k_jmp_rsi": 331245
+    }
+   },
+   {
+    "fw": "11.00",
+    "status": "state=proven step4q=90/0 reboot=0 kernel_rvas=5/5-vs-dump",
+    "have": 28,
+    "required": 28,
+    "missing": [],
+    "alias_of": null,
+    "k_stubs": 0,
+    "complete": true,
+    "values": {
+     "wk_expm1_builtin": 35209008,
+     "wk_JSFunction_m_function": 40,
+     "wk_CSSFontFace_vtable": 56785576,
+     "wk___imp___error": 57547880,
+     "k__error": 13168,
+     "wk___imp_strerror": 57547928,
+     "c_strerror": 68864,
+     "wk_POP_RDI_RET": 219040,
+     "wk_POP_RAX_RET": 321193,
+     "wk_MOV_RDI_RSI_30_CALL": 38645336,
+     "wk_POP_RAX_MOV_RAX_JMP_18": 18701651,
+     "wk_PUSH_RBP_MOV_RBP_RSP_10": 3086480,
+     "wk_MOV_RDI_RAX_8_CALL_20": 268929,
+     "wk_MOV_RDX_RAX_18_CALL_10": 9502694,
+     "wk_PUSH_RDX_POP_RSP_RET": 30171258,
+     "wk_MOV_QWORD_PTR_RDI_RAX_RET": 38875,
+     "wk_LEAVE_RET": 204701,
+     "wk_POP_RSI_RET": 149986,
+     "wk_POP_RDX_RET": 68881,
+     "wk_POP_RCX_RET": 464407,
+     "wk_POP_R8_RET": 938914,
+     "wk_POP_R9_RET": 6554529,
+     "pivot_view_sp": 24,
+     "wk_ArrayBuffer_m_impl": 16,
+     "wk_ArrayBuffer_m_contents_m_data": 16,
+     "k_getpid": 111232,
+     "k_scan_stage1": 262144,
+     "k_scan_stage2": 393216,
+     "k_evf_cv": 8372847,
+     "k_sysent_661": 17863504,
+     "k_jmp_rsi": 465441
+    }
+   },
+   {
+    "fw": "11.50",
+    "status": "state=proven step4q=90/0 reboot=0 webkit=step7-20/20-x2 kernel_rvas=untested-vs-dump kstr_residue=0x318",
+    "have": 28,
+    "required": 28,
+    "missing": [],
+    "alias_of": null,
+    "k_stubs": 35,
+    "complete": true,
+    "values": {
+     "wk_expm1_builtin": 39353296,
+     "wk_JSFunction_m_function": 40,
+     "wk_POP_RDI_RET": 38031937,
+     "wk_POP_RSI_RET": 38812830,
+     "wk_POP_RDX_RET": 38599202,
+     "wk_POP_RCX_RET": 38567615,
+     "wk_POP_RAX_RET": 39145023,
+     "wk_POP_R8_RET": 37467325,
+     "wk_POP_R9_RET": 29543841,
+     "wk_LEAVE_RET": 37500816,
+     "wk_MOV_QWORD_PTR_RDI_RAX_RET": 38034714,
+     "wk_MOV_RDI_RSI_30_CALL": 43387384,
+     "wk_POP_RAX_MOV_RAX_JMP_18": 29932483,
+     "wk_PUSH_RBP_MOV_RBP_RSP_10": 23351920,
+     "wk_MOV_RDI_RAX_8_CALL_20": 31717269,
+     "wk_MOV_RDX_RAX_18_CALL_10": 31367530,
+     "wk_PUSH_RDX_POP_RSP_RET": 44818442,
+     "pivot_view_sp": 56,
+     "wk_ArrayBuffer_m_impl": 16,
+     "wk_ArrayBuffer_m_contents_m_data": 16,
+     "wk___imp___error": 63687832,
+     "k__error": 99264,
+     "wk___imp_pthread_create": 63691704,
+     "k_pthread_create": 41424,
+     "k_scan_stage1": 262144,
+     "k_scan_stage2": 393216,
+     "k_evf_cv": 7881496,
+     "k_sysent_661": 17868640,
+     "k_jmp_rsi": 459989
+    }
+   },
+   {
+    "fw": "12.00",
+    "status": "state=UNTESTED-on-hardware webkit=offline-from-sprx anchor=findcaller-validated-on-11.50 kernel_rvas=verified-vs-kernel_1202.elf kpatch=10/10-sites-verified",
+    "have": 28,
+    "required": 28,
+    "missing": [],
+    "alias_of": null,
+    "k_stubs": 35,
+    "complete": true,
+    "values": {
+     "wk_expm1_builtin": 39342224,
+     "wk_JSFunction_m_function": 40,
+     "wk_POP_RDI_RET": 299055,
+     "wk_POP_RSI_RET": 69175,
+     "wk_POP_RDX_RET": 3962,
+     "wk_POP_RCX_RET": 343051,
+     "wk_POP_RAX_RET": 143187,
+     "wk_POP_R8_RET": 143186,
+     "wk_POP_R9_RET": 6338241,
+     "wk_LEAVE_RET": 71715,
+     "wk_MOV_QWORD_PTR_RDI_RAX_RET": 177611,
+     "wk_PUSH_RDX_POP_RSP_RET": 44806202,
+     "wk_MOV_RDI_RSI_30_CALL": 43375832,
+     "wk_POP_RAX_MOV_RAX_JMP_18": 9324659,
+     "wk_PUSH_RBP_MOV_RBP_RSP_10": 2645520,
+     "wk_MOV_RDI_RAX_8_CALL_20": 7109389,
+     "wk_MOV_RDX_RAX_18_CALL_10": 13860042,
+     "pivot_view_sp": 56,
+     "wk_ArrayBuffer_m_impl": 16,
+     "wk_ArrayBuffer_m_contents_m_data": 16,
+     "wk___imp___error": 63687752,
+     "k__error": 170432,
+     "wk___imp_pthread_create": 63691648,
+     "k_pthread_create": 151040,
+     "k_scan_stage1": 262144,
+     "k_scan_stage2": 393216,
+     "k_evf_cv": 7882648,
+     "k_sysent_661": 17868640,
+     "k_jmp_rsi": 293681
+    }
+   },
+   {
+    "fw": "12.50",
+    "status": "state=UNTESTED-on-hardware webkit=addfw-from-decrypted-12.50-modules (15/15 gadgets, 35/35 stubs) anchor=findcaller-offline (self-check reproduces the known 11.50 and 12.00 anchors) kernel_rvas=asserted-by-supplied-table UNVERIFIED (no 12.50 kernel dump; equal to 13.00's row, which came from the same table) kpatch=1250.bin bug=poops",
+    "have": 28,
+    "required": 28,
+    "missing": [],
+    "alias_of": null,
+    "k_stubs": 35,
+    "complete": true,
+    "values": {
+     "wk_expm1_builtin": 39342352,
+     "wk_JSFunction_m_function": 40,
+     "wk_POP_RDI_RET": 299055,
+     "wk_POP_RSI_RET": 69175,
+     "wk_POP_RDX_RET": 487914,
+     "wk_POP_RCX_RET": 384761,
+     "wk_POP_RAX_RET": 143187,
+     "wk_POP_R8_RET": 143186,
+     "wk_POP_R9_RET": 6338241,
+     "wk_LEAVE_RET": 490666,
+     "wk_MOV_QWORD_PTR_RDI_RAX_RET": 177611,
+     "wk_PUSH_RDX_POP_RSP_RET": 44806330,
+     "wk_MOV_RDI_RSI_30_CALL": 43375960,
+     "wk_POP_RAX_MOV_RAX_JMP_18": 9324659,
+     "wk_PUSH_RBP_MOV_RBP_RSP_10": 2645520,
+     "wk_MOV_RDI_RAX_8_CALL_20": 7109389,
+     "wk_MOV_RDX_RAX_18_CALL_10": 13860042,
+     "pivot_view_sp": 56,
+     "wk_ArrayBuffer_m_impl": 16,
+     "wk_ArrayBuffer_m_contents_m_data": 16,
+     "wk___imp___error": 63654984,
+     "k__error": 55760,
+     "wk___imp_pthread_create": 63658880,
+     "k_pthread_create": 146720,
+     "k_scan_stage1": 262144,
+     "k_scan_stage2": 393216,
+     "js": 1722,
+     "k_evf_cv": 0,
+     "k_sysent_661": 17868640,
+     "k_jmp_rsi": 293681,
+     "k_kl_lock": 945184
+    }
+   },
+   {
+    "fw": "13.00",
+    "status": "state=proven step10=32/0-x3 reboot=0 webkit=step7-20/20 anchor=findcaller kernel_rvas=verified-on-hardware kpatch=1300.bin-10-sites-verified bug=poops",
+    "have": 28,
+    "required": 28,
+    "missing": [],
+    "alias_of": "12.50",
+    "k_stubs": 35,
+    "complete": true,
+    "values": {
+     "wk_expm1_builtin": 35209024,
+     "wk_JSFunction_m_function": 40,
+     "wk_POP_RDI_RET": 2566006,
+     "wk_POP_RSI_RET": 451678,
+     "wk_POP_RDX_RET": 1230266,
+     "wk_POP_RCX_RET": 113374,
+     "wk_POP_RAX_RET": 71380,
+     "wk_POP_R8_RET": 635665,
+     "wk_POP_R9_RET": 6554545,
+     "wk_LEAVE_RET": 99063,
+     "wk_MOV_QWORD_PTR_RDI_RAX_RET": 21643,
+     "wk_PUSH_RDX_POP_RSP_RET": 44813482,
+     "wk_MOV_RDI_RSI_30_CALL": 38645352,
+     "wk_POP_RAX_MOV_RAX_JMP_18": 31033827,
+     "wk_PUSH_RBP_MOV_RBP_RSP_10": 2472672,
+     "wk_MOV_RDI_RAX_8_CALL_20": 4850694,
+     "wk_MOV_RDX_RAX_18_CALL_10": 3208483,
+     "pivot_view_sp": 56,
+     "wk_ArrayBuffer_m_impl": 16,
+     "wk_ArrayBuffer_m_contents_m_data": 16,
+     "wk___imp___error": 63671496,
+     "k__error": 156704,
+     "wk___imp_pthread_create": 63675392,
+     "k_pthread_create": 65808,
+     "k_scan_stage1": 262144,
+     "k_scan_stage2": 393216,
+     "k_kl_lock": 945184,
+     "k_evf_cv": 8372847,
+     "k_sysent_661": 17868640,
+     "k_jmp_rsi": 293681
+    }
+   }
+  ]
+ },
+ "kernel_tables": [
+  505,
+  671,
+  672,
+  702,
+  750,
+  751,
+  755,
+  800,
+  801,
+  803,
+  850,
+  852,
+  900,
+  903,
+  904,
+  950,
+  951,
+  960,
+  1000,
+  1001,
+  1050,
+  1070,
+  1071,
+  1100,
+  1102,
+  1150,
+  1152,
+  1200,
+  1202,
+  1250,
+  1252,
+  1300
+ ],
+ "kernel_imports": 77,
+ "generated": {
+  "505": "real",
+  "900": "real",
+  "1404": "stub"
+ },
+ "index": {
+  "9.50": {
+   "webkit": [
+    28,
+    28
+   ],
+   "webkit_complete": true,
+   "alias_of": null,
+   "k_stubs": 35,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": "state=UNTSESTED-on-hardware-and-fails-to-load-probably-syntax-issue"
+  },
+  "10.00": {
+   "webkit": [
+    28,
+    28
+   ],
+   "webkit_complete": true,
+   "alias_of": null,
+   "k_stubs": 35,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": "state=proven"
+  },
+  "10.50": {
+   "webkit": [
+    28,
+    28
+   ],
+   "webkit_complete": true,
+   "alias_of": null,
+   "k_stubs": 35,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": "state=proven"
+  },
+  "11.00": {
+   "webkit": [
+    28,
+    28
+   ],
+   "webkit_complete": true,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": "state=proven step4q=90/0 reboot=0 kernel_rvas=5/5-vs-dump"
+  },
+  "11.50": {
+   "webkit": [
+    28,
+    28
+   ],
+   "webkit_complete": true,
+   "alias_of": null,
+   "k_stubs": 35,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": "state=proven step4q=90/0 reboot=0 webkit=step7-20/20-x2 kernel_rvas=untested-vs-dump kstr_residue=0x318"
+  },
+  "12.00": {
+   "webkit": [
+    28,
+    28
+   ],
+   "webkit_complete": true,
+   "alias_of": null,
+   "k_stubs": 35,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": "state=UNTESTED-on-hardware webkit=offline-from-sprx anchor=findcaller-validated-on-11.50 kernel_rvas=verified-vs-kernel_1202.elf kpatch=10/10-sites-verified"
+  },
+  "12.50": {
+   "webkit": [
+    28,
+    28
+   ],
+   "webkit_complete": true,
+   "alias_of": null,
+   "k_stubs": 35,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": "state=UNTESTED-on-hardware webkit=addfw-from-decrypted-12.50-modules (15/15 gadgets, 35/35 stubs) anchor=findcaller-offline (self-check reproduces the known 11.50 and 12.00 anchors) kernel_rvas=asserted-by-supplied-table UNVERIFIED (no 12.50 kernel dump; equal to 13.00's row, which came from the same table) kpatch=1250.bin bug=poops"
+  },
+  "13.00": {
+   "webkit": [
+    28,
+    28
+   ],
+   "webkit_complete": true,
+   "alias_of": "12.50",
+   "k_stubs": 35,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": "state=proven step10=32/0-x3 reboot=0 webkit=step7-20/20 anchor=findcaller kernel_rvas=verified-on-hardware kpatch=1300.bin-10-sites-verified bug=poops"
+  },
+  "5.05": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": "real",
+   "status": ""
+  },
+  "6.71": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "6.72": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "7.02": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "7.50": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "7.51": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "7.55": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "8.00": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "8.01": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "8.03": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "8.50": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "8.52": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "9.00": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": "real",
+   "status": ""
+  },
+  "9.03": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "9.04": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "9.51": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "9.60": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "10.01": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "10.70": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "10.71": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "11.02": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "11.52": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "12.02": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  },
+  "12.52": {
+   "webkit": [
+    0,
+    28
+   ],
+   "webkit_complete": false,
+   "alias_of": null,
+   "k_stubs": 0,
+   "kernel": true,
+   "kernel_generated": null,
+   "status": ""
+  }
+ }
+}

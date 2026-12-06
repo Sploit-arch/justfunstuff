@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSC probe · 14.04</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050e16;color:#d6f0fb;font:15px/1.4 Arial,sans-serif}
+body{display:flex;flex-direction:column}
+#Header{padding:.5rem;text-align:center}
+h1{margin:.4rem 0 .1rem;color:#7df3ff;font-size:1.5rem}
+#Header p{margin:.2rem 0;color:#9fd4e6;font-size:.9rem}
+#liveLog{height:1.4em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;color:#7df3ff;font:700 13px/1.4 monospace;padding:0 .5rem}
+#log{position:fixed;left:.5rem;right:.5rem;top:92px;bottom:74px;overflow-y:auto;background:rgba(3,12,20,.9);border:1px solid #0e3346;border-radius:6px;padding:10px 12px;margin:0;color:#d6f0fb;font:14px/1.4 monospace;white-space:pre-wrap;word-break:break-word}
+#sum{position:fixed;left:0;right:0;bottom:0;background:rgba(2,10,16,.97);border-top:1px solid #0e3346;color:#7df3ff;font:700 13px/1.45 monospace;padding:5px 10px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="Header">
+  <h1>JSC probe - Avatar private</h1>
+  <p>CVE-2023-41993 CSE oracle + CVE-2024-23222 race canary</p>
+</div>
+<div id="liveLog" role="status">Starting...</div>
+<pre id="log">Starting...</pre>
+<div id="sum">boot</div>
+<script>
+const logger = {
+  init() {
+    this.liveLog = document.getElementById('liveLog');
+    this.logEl = document.getElementById('log');
+    this.lines = [];
+  },
+  info(msg) { this.log('[+]', msg); },
+  error(msg) { this.log('[-]', msg); },
+  debug(msg) { this.log('[*]', msg); },
+  log(prefix, msg) {
+    const line = prefix + ' ' + String(msg).replace(/[^\S\n]+/g, ' ').trim();
+    this.liveLog.textContent = line;
+    this.liveLog.title = line;
+    this.lines.push(line);
+    if (this.lines.length > 600) this.lines.splice(0, this.lines.length - 600);
+    this.logEl.textContent = this.lines.join('\n');
+    this.logEl.scrollTop = this.logEl.scrollHeight;
+  },
+};
+
+window.onerror = function (message, source, line, column, error) {
+  let msg = message;
+  if (error && error.stack) msg += '\n' + error.stack;
+  logger.error(msg);
+  return true;
+};
+
+window.onunhandledrejection = function (event) {
+  const err = event && event.reason;
+  let msg = err && err.message ? err.message : String(err);
+  if (err && err.stack) msg += '\n' + err.stack;
+  logger.error(msg);
+};
+
+const STAGE_KEY = 'jscprobe_stage';
+
+function stage(name) {
+  try { localStorage.setItem(STAGE_KEY, name); } catch (e) {}
+  logger.debug('stage: ' + name);
+}
+
+function unstage() {
+  try { localStorage.removeItem(STAGE_KEY); } catch (e) {}
+}
+
+function prevStage() {
+  try { return localStorage.getItem(STAGE_KEY); } catch (e) { return null; }
+}
+
+const tests = [
+  { id: 'T1', name: 'getbyoffset-cse', state: 'wait', detail: '' },
+  { id: 'T2', name: 'multigetbyoffset-cse', state: 'wait', detail: '' },
+  { id: 'T3', name: 'typeflip-cse', state: 'wait', detail: '' },
+  { id: 'T4', name: 'race-23222', state: 'wait', detail: '' },
+];
+
+const prev = prevStage();
+
+function render(verdict) {
+  const rows = tests.map(t => {
+    const tag = t.state === 'pass' ? 'PASS' : t.state === 'fail' ? 'FAIL ' + t.detail : t.state === 'run' ? 'RUN' : t.state === 'done' ? 'done' : '-';
+    return t.id + ' ' + tag;
+  });
+  const text =
+    'prev: ' + (prev ? 'died at ' + prev : 'none') + '\n' +
+    rows.join('  |  ') + '\n' +
+    'VERDICT: ' + verdict;
+  document.getElementById('sum').textContent = text;
+}
+
+function mark(id, state, detail) {
+  const t = tests.find(x => x.id === id);
+  t.state = state;
+  t.detail = detail || '';
+  render(currentVerdict());
+}
+
+let verdictState = 'RUNNING';
+function currentVerdict() { return verdictState; }
+
+function finish() {
+  const failed = tests.filter(t => t.state === 'fail');
+  verdictState = failed.length
+    ? 'VULNERABLE - ' + failed.map(t => t.id).join(',') + ' (CVE-2023-41993 live)'
+    : 'not observable - CSE oracle passed';
+  render(verdictState);
+  logger.info('===PROBE DONE=== verdict: ' + verdictState);
+}
+
+// official regression: JSTests/stress/getbyoffset-cse-consistency.js
+function test1() {
+  stage('T1-getbyoffset');
+  mark('T1', 'run');
+  const a = {};
+  a.foo = 1;
+  a.bar = 1.1;
+  const b = {};
+  b.baz = 3.3;
+  b.foo = 1;
+  function func(flag) {
+    const tmp = flag ? a : b;
+    let x;
+    for (let i = 0; i < 10; ++i) {
+      if (flag) x = tmp.foo;
+      else x = tmp.foo;
+    }
+    return x;
+  }
+  let bad = 0, sample = null;
+  for (let i = 0; i < 200000; ++i) {
+    const v = func(i & 1);
+    if (v !== 1) {
+      bad++;
+      if (sample === null) sample = String(v);
+    }
+  }
+  unstage();
+  if (bad) {
+    logger.error('T1 getbyoffset-cse: FAIL mismatches=' + bad + ' first=' + sample);
+    mark('T1', 'fail', 'n=' + bad + ' v=' + sample);
+  } else {
+    logger.info('T1 getbyoffset-cse (CVE-2023-41993): PASS');
+    mark('T1', 'pass');
+  }
+}
+
+// official regression: JSTests/stress/multigetbyoffset-cse-consistency.js
+function test2() {
+  stage('T2-multigetbyoffset');
+  mark('T2', 'run');
+  const a = {};
+  a.foo = 1;
+  a.bar = 1.1;
+  a.other = 4.4;
+  const b = {};
+  b.baz = 3.3;
+  b.foo = 1;
+  b.other = 5.4;
+  const c = {};
+  c.other = 3.4;
+  c.other2 = 9.1;
+  c.foo = 1;
+  function func(flag1, flag2) {
+    let tmp = a;
+    if (flag1) {
+      tmp = b;
+      if (flag2) tmp = c;
+    }
+    let x;
+    for (let i = 0; i < 10; ++i) {
+      if (flag1) x = tmp.foo;
+      else x = tmp.foo;
+    }
+    return x;
+  }
+  let bad = 0, sample = null;
+  for (let i = 0; i < 200000; ++i) {
+    const v = func(i & 1, i % 3);
+    if (v !== 1) {
+      bad++;
+      if (sample === null) sample = String(v);
+    }
+  }
+  unstage();
+  if (bad) {
+    logger.error('T2 multigetbyoffset-cse: FAIL mismatches=' + bad + ' first=' + sample);
+    mark('T2', 'fail', 'n=' + bad + ' v=' + sample);
+  } else {
+    logger.info('T2 multigetbyoffset-cse: PASS');
+    mark('T2', 'pass');
+  }
+}
+
+// same identifier, different offsets and slot types across two shapes
+function test3() {
+  stage('T3-typeflip');
+  mark('T3', 'run');
+  const A = {};
+  A.foo = {};
+  A.extra = 1.5;
+  const B = {};
+  B.pad = 7.25;
+  B.foo = 9.5;
+  function f3(flag) {
+    const t = flag ? A : B;
+    let x, y;
+    for (let i = 0; i < 5; ++i) {
+      if (flag) { x = t.foo; y = t.foo; }
+      else { x = t.foo; y = t.foo; }
+    }
+    if (flag) return x === y && x === A.foo;
+    return x + y;
+  }
+  let bad = 0, sample = null;
+  for (let i = 0; i < 100000; ++i) {
+    const v = f3(i & 1);
+    const expect = (i & 1) ? true : 19;
+    if (v !== expect) {
+      bad++;
+      if (sample === null) sample = String(v);
+    }
+  }
+  unstage();
+  if (bad) {
+    logger.error('T3 typeflip-cse: FAIL mismatches=' + bad + ' first=' + sample);
+    mark('T3', 'fail', 'n=' + bad + ' v=' + sample);
+  } else {
+    logger.info('T3 typeflip-cse: PASS');
+    mark('T3', 'pass');
+  }
+}
+
+// CVE-2024-23222: DFG constant-property TOCTOU race, crash-only canary
+function test4() {
+  const rounds = 2;
+  const warmers = [3000, 12000, 48000];
+  for (let r = 0; r < rounds; r++) {
+    for (const K of warmers) {
+      stage('T4-race23222-r' + r + '-K' + K);
+      mark('T4', 'run');
+      const s = { val: { x: 1, y: 2, z: 3, w: 4 }, pad: 13 };
+      Object.seal(s);
+      let junk = [];
+      let flipped = false;
+      const hook = (i) => {
+        if (!flipped && i >= K) {
+          flipped = true;
+          s.val = 0;
+          for (let q = 0; q < 2; q++) {
+            for (let j = 0; j < 80000; j++) junk.push({ a: j, b: j + 1, c: j + 2 });
+            junk = [];
+          }
+        }
+        return 0;
+      };
+      let acc = 0;
+      for (let i = 0; i < 60000; i++) {
+        acc += (s.val ? 1 : 0) + ((i & 1023) === 0 ? hook(i) : 0);
+      }
+      if (acc <= 0) logger.debug('T4 r' + r + ' K=' + K + ': driver returned <=0 (' + acc + ')');
+    }
+  }
+  unstage();
+  logger.info('T4 race-23222: completed (no crash)');
+  mark('T4', 'done');
+}
+
+function main() {
+  logger.init();
+  render('RUNNING');
+  logger.info('===JCSPROBE=== 41993 CSE oracle + 23222 race canary');
+  if (prev) logger.error('previous run left stage marker: ' + prev);
+
+  try { test1(); } catch (e) { logger.error('T1 threw: ' + (e && e.message ? e.message : e)); mark('T1', 'fail', 'throw'); }
+  try { test2(); } catch (e) { logger.error('T2 threw: ' + (e && e.message ? e.message : e)); mark('T2', 'fail', 'throw'); }
+  try { test3(); } catch (e) { logger.error('T3 threw: ' + (e && e.message ? e.message : e)); mark('T3', 'fail', 'throw'); }
+  try { test4(); } catch (e) { logger.error('T4 threw: ' + (e && e.message ? e.message : e)); mark('T4', 'done'); }
+
+  finish();
+}
+
+main();
+</script>
+</body>
+</html>

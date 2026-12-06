@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" style="background:#0b0c0e">
+<head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private SploitHEN Weby</title>
+<style>
+ *{box-sizing:border-box}
+ html,body{margin:0;height:100%;background:#0b0c0e;color:#c6ccd5;
+   font:13px/1.6 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+   -webkit-font-smoothing:antialiased}
+ body{display:flex;flex-direction:column}
+ header{display:flex;align-items:baseline;gap:14px;padding:16px 22px 13px;
+   background:#0e1013;border-bottom:1px solid #1d2128}
+ .mark{color:#eef2f7;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase}
+ .sub{color:#6b7380;font-size:11.5px}
+ #state{margin-left:auto;color:#8a94a2;font-size:11.5px;letter-spacing:.05em}
+ main{flex:1 1 auto;padding:26px 22px}
+ h1{font:400 16px/1.5 inherit;color:#eef2f7;margin:0 0 18px}
+ h1 b{font-weight:400;color:#8f98a5}
+ #out{margin:0;white-space:pre-wrap;word-break:break-word;color:#aeb6c2;
+   font-size:15px;line-height:1.75}
+ .bad{color:#d06060}
+ ::selection{background:#e8edf4;color:#0b0c0e}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="mark">Private SploitHEN Weby</span>
+  <span class="sub">14.04</span>
+  <span id="state">detecting</span>
+</header>
+
+<main>
+  <h1>private sploithen weby <b id="fw">reading the user agent</b></h1>
+  <pre id="out"></pre>
+</main>
+
+<script>
+/* One hop. No countdown, no recon upload: the 14.04 AIO lane runs the full chain. */
+
+(function () {
+  var st = document.getElementById('state');
+  var fwEl = document.getElementById('fw');
+  var out = document.getElementById('out');
+  var ua = navigator.userAgent || '';
+  var m = /playstation\s*4[\/ ]?(\d+)\.(\d+)/i.exec(ua);
+  var fw = m ? (+m[1]) * 100 + (+m[2]) : 0;
+  var label = m ? m[1] + '.' + m[2] : 'unknown';
+
+  function line(s) { out.textContent += s + '\n'; }
+  function stop(text, msg) {
+    st.textContent = text;
+    st.className = 'bad';
+    fwEl.textContent = 'stopped';
+    line(msg);
+    line('nothing was run.');
+  }
+
+  line('ua   ' + ua);
+  line('fw   ' + label);
+
+  /* No UA gate: the base URL is the only thing typed on console. The AIO
+     page enforces its own stage, and a wrong UA still lands on the 14.04
+     page instead of a dead end. */
+  st.textContent = 'entering the stage';
+  fwEl.textContent = fw === 1404 ? '14.04' : 'auto';
+  line('go   chain/1404/lapse/');
+  location.replace('chain/1404/lapse/?b=76');
+})();
+</script>
+</body>
+</html>

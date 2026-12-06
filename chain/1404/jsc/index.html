@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSC recon · 14.04</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#050e16;color:#bfe9f7;font:15px/1.42 ui-monospace,Consolas,monospace}
+h1{font-size:22px;color:#7df3ff;margin:14px 16px 2px}
+p.sub{margin:0 16px 10px;color:#6fa3ba;font-size:13px}
+#out{margin:0;padding:12px 16px 220px;white-space:pre-wrap;word-break:break-word;color:#d6f0fb}
+#sum{position:fixed;left:0;right:0;bottom:0;margin:0;padding:8px 14px 12px;white-space:pre-wrap;word-break:break-word;background:#03131f;border-top:1px solid #0e3a50;color:#d6f0fb;font:15px/1.42 ui-monospace,Consolas,monospace}
+#sum .fp{color:#7df3ff;font-weight:700}
+</style>
+</head>
+<body>
+<h1>JSC recon - Avatar private</h1>
+<p class="sub">pure JS, no exploit - brackets the console's JavaScriptCore build. run it on the PS4, paste the block.</p>
+<pre id="out">running...</pre>
+<pre id="sum"></pre>
+<script>
+(function () {
+  var L = [];
+  var FP = [];
+
+  function p(k, v) { L.push('[' + k + '] ' + v); }
+  function t(k, f) {
+    var v;
+    try { v = f(); } catch (e) { v = 'ERR:' + ((e && e.name) || '?'); }
+    v = String(v);
+    p(k, v);
+    if (k !== 'ua' && k !== 'plat' && k !== 'stack' && k !== 'frame' && k !== 'fnStr') FP.push(k + '=' + v);
+    return v;
+  }
+  function U(a) { return new Uint8Array(a); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  var vUA = t('ua', () => navigator.userAgent);
+  t('plat', () => navigator.platform + ' | cores=' + (navigator.hardwareConcurrency || '?') + ' | sab=' + (typeof SharedArrayBuffer) + ' | worker=' + (typeof Worker));
+
+  t('at', () => typeof [].at);
+  t('hasOwn', () => typeof Object.hasOwn);
+  t('cause', () => new Error('x', { cause: 1 }).cause === 1 ? 1 : 0);
+  t('findLast', () => typeof [].findLast);
+  t('toSorted', () => typeof [].toSorted);
+  t('with', () => typeof [].with);
+  t('group', () => typeof [].group);
+  t('replaceAll', () => typeof ''.replaceAll);
+  t('promiseAny', () => typeof Promise.any);
+  t('weakref', () => typeof WeakRef);
+  t('finreg', () => typeof FinalizationRegistry);
+  t('bigint', () => typeof BigInt);
+  t('bigint64', () => typeof BigInt64Array);
+  t('matchAll', () => typeof ''.matchAll);
+  t('globalThis', () => typeof globalThis);
+  t('regexpD', () => RegExp('a', 'd').hasIndices ? 1 : 0);
+  t('staticBlock', () => { eval('class A{static{var x=1}}'); return 1; });
+  t('segmenter', () => typeof Intl !== 'undefined' && Intl.Segmenter ? 1 : 0);
+
+  var vErrLine = t('errLine', () => typeof new Error().line);
+  var vErrSrc = t('errSrc', () => typeof new Error().sourceURL);
+  t('errKeys', () => Object.keys(new Error()).join(','));
+  var vErrCatch = t('errCatch', () => { try { null.x; } catch (e) { return 'name=' + e.name + ' line=' + e.line + ' col=' + e.column; } });
+  var vStack = t('stack', () => String(new Error().stack).split('\n').slice(0, 3).join(' | '));
+  var vFrame = t('frame', () => { function probe_frame() { return new Error().stack.split('\n')[1]; } return String(probe_frame()); });
+  t('fnStr', () => String(function abc() {}));
+
+  t('wasm', () => typeof WebAssembly);
+  t('jsapiFn', () => typeof WebAssembly !== 'undefined' && typeof WebAssembly.Function);
+  t('wasmSimd', () => WebAssembly.validate(U([0,97,115,109,1,0,0,0, 1,4,1,96,0,0, 3,2,1,0, 10,23,1,21,0, 0xfd,0x0c, 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0, 0x1a,0x0b])) ? 1 : 0);
+  t('wasmMem64', () => WebAssembly.validate(U([0,97,115,109,1,0,0,0, 1,4,1,96,0,0, 3,2,1,0, 5,3,1,4,1, 10,4,1,2,0,0x0b])) ? 1 : 0);
+  t('wasmTail', () => WebAssembly.validate(U([0,97,115,109,1,0,0,0, 1,5,2,96,0,0,96,0,0, 3,3,2,0,1, 10,10,2,2,0,0x0b,6,0,0x12,1,0x0b])) ? 1 : 0);
+  t('wasmTry', () => WebAssembly.validate(U([0,97,115,109,1,0,0,0, 1,4,1,96,0,0, 3,2,1,0, 10,10,1,8,0,0x06,0x40,0x01,0x0b,0x0b])) ? 1 : 0);
+
+  var fp = 0x811c9dc5;
+  var s = FP.join('|');
+  for (var i = 0; i < s.length; i++) {
+    fp ^= s.charCodeAt(i);
+    fp = (fp + ((fp << 1) + (fp << 4) + (fp << 7) + (fp << 8) + (fp << 24))) >>> 0;
+  }
+  L.push('');
+  L.push('--- summary - want these lines, last ones on screen ---');
+  L.push('[ua] ' + vUA);
+  L.push('[stack] ' + vStack);
+  L.push('[frame] ' + vFrame);
+  L.push('[errLine] ' + vErrLine);
+  L.push('[errSrc] ' + vErrSrc);
+  L.push('[errCatch] ' + vErrCatch);
+  L.push('[fp] ' + ('0000000' + fp.toString(16)).slice(-8));
+
+  document.getElementById('out').textContent = L.join('\n');
+  document.getElementById('sum').innerHTML =
+    '[ua] ' + esc(vUA) + '\n' +
+    '[stack] ' + esc(vStack) + '\n' +
+    '[frame] ' + esc(vFrame) + '\n' +
+    '[errLine] ' + esc(vErrLine) + '\n' +
+    '[errSrc] ' + esc(vErrSrc) + '\n' +
+    '[errCatch] ' + esc(vErrCatch) + '\n' +
+    '<span class="fp">[fp] ' + ('0000000' + fp.toString(16)).slice(-8) + '</span>';
+  document.title = 'JSC fp ' + ('0000000' + fp.toString(16)).slice(-8);
+})();
+</script>
+</body>
+</html>

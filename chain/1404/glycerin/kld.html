@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private SploitHEN Weby · KLD14 · 14.04</title>
+<style>
+ *{box-sizing:border-box}
+ html,body{margin:0;min-height:100%;background:#050608;color:#e6ebf2;
+   font:15px/1.55 "Cascadia Mono","SF Mono",Menlo,Consolas,monospace}
+ body{display:flex;flex-direction:column}
+ #brand{flex:0 0 auto;padding:10px 14px;border-bottom:1px solid #1c2530;color:#dfe6ef;
+   font-size:13px;letter-spacing:.12em}
+ #brand b{color:#fff;font-weight:700}
+ #ramBox{flex:0 0 auto;padding:5px 14px;border-bottom:1px solid #111820;color:#6b7480;
+   font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #spin,#msg{display:none}
+ #wrap{display:none}
+ body.log{height:100vh;overflow:hidden}
+ body.log #wrap{display:flex;flex-direction:column;flex:1;min-height:0;padding:12px 16px 20px}
+ body.log #state{display:block;margin:0 0 8px;color:#8fb3d9;font-size:14px}
+ body.log #out{display:block;flex:1;min-height:0;margin:0;overflow:auto;
+   white-space:pre-wrap;overflow-wrap:anywhere;color:#cfd8e3}
+ body.done #msg,body.fail #msg{display:block;padding:18px;color:#e6ebf2}
+ body.done #msg{color:#45d16b}
+ body.fail #msg{color:#ff6262}
+ .notice{margin:1em 0;padding:8px 10px;border:1px solid #5a2a2a;background:#1a0d0d;color:#ff9999}
+ .ok{color:#45d16b}.bad{color:#ff6262}.warn{color:#e3b341}
+ .mini{background:#0e141b;border:1px solid #253243;color:#9fb4cc;font:11px/1.4 inherit;
+   padding:2px 7px;margin-left:8px;cursor:pointer;text-decoration:none;display:inline-block;
+   vertical-align:middle}
+ .mini:hover{color:#fff;border-color:#3a5674}
+ #foot{flex:0 0 auto;padding:8px 14px;border-top:1px solid #111820;color:#4d5662;font-size:10px}
+</style>
+</head>
+<body>
+<div id="brand"><b>Private SploitHEN Weby KLD14</b> · 14.04
+  <button id="save" class="mini">save log</button>
+  <button id="fresh" class="mini">clear guard</button>
+  <a class="mini" href="kld.html?afterglow=kldprobe&raw=0&log=1">safe</a>
+  <a class="mini" href="kld.html?afterglow=kldprobe&raw=1&log=1">raw</a>
+  <a class="mini" href="index.html">aio</a>
+</div>
+<div id="ramBox">RAM: checking...</div>
+<div id="spin"></div>
+<div id="msg">Restart your console</div>
+<div id="wrap"><div id="state"></div><pre id="out"></pre></div>
+<div id="foot">KLD14 read-only linker probe · kldnext/kldstat/kldsym · no kernel writes · synth stub default; raw=1 uses the old donor path</div>
+<script type="module">
+  if (!new URLSearchParams(location.search).get("afterglow")) {
+    location.replace("kld.html?afterglow=kldprobe&log=1&_t=" + Date.now());
+  } else {
+    import("./jb.js?v=1404aio&_t=" + Date.now());
+  }
+</script>
+<script>
+(function () {
+  var save = document.getElementById("save");
+  if (save) save.addEventListener("click", function () {
+    var o = document.getElementById("out");
+    var t = o ? o.textContent : "";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([t + "\n"], { type: "text/plain" }));
+    a.download = "private-sploithen-weby-kld14-" + Date.now() + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+  var fresh = document.getElementById("fresh");
+  if (fresh) fresh.addEventListener("click", function () {
+    var p = new URLSearchParams(location.search);
+    p.set("fresh", "1");
+    p.set("log", "1");
+    if (!p.get("afterglow")) p.set("afterglow", "kldprobe");
+    location.href = location.pathname + "?" + p.toString();
+  });
+})();
+</script>
+</body>
+</html>
